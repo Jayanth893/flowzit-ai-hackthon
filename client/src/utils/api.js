@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: API_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -43,7 +45,7 @@ api.interceptors.response.use(
         }
 
         // Call refresh endpoint with no interceptors to avoid circular calls
-        const response = await axios.post('http://localhost:5000/api/auth/refresh', {
+        const response = await axios.post(`${API_URL}/auth/refresh`, {
           refreshToken,
         });
 
